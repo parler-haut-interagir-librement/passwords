@@ -6,6 +6,26 @@ All notable changes to `phil/passwords` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.4.0-alpha - 2026-12-11
+
+### Added
+
+- The labels of the five scores, `score.0` to `score.4` in the `phil_passwords` domain, and how to show the strength in
+  the browser with the `password-strength` recipe of Symfony UX 3.9 as a hint, never as a gate: its entropy is not the
+  estimator's score.
+- `bin/import-common-passwords.php` replaces the dictionary of common passwords with the first 3 000 distinct entries
+  of a measured list of SecLists (MIT), in the order of the breaches, with the commit, the copyright line and the
+  licence of SecLists ([data](doc/data.md)).
+
+### Changed
+
+- The dictionary of common passwords is the first 3 000 distinct entries of `10k-most-common.txt` in SecLists, in the
+  order measured in breaches, under the MIT licence of SecLists, copied in `data/dictionaries/LICENSE-SecLists`; it
+  replaces the list written for the library. Each still scores `Weak` at most. `password` now ranks first, ahead of
+  `123456`, and the ranks of other entries change: `qwertyuiop`, 2 112th, scores `Weak` rather than `VeryWeak`.
+- The alias of the `main` branch is `0.4.x-dev`, the minor version these changes open, so that the packages that
+  require 0.4 install beside the main branch.
+
 ## 0.3.0-alpha - 2026-12-08
 
 ### Changed

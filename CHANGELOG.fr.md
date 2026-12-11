@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=6b3084880ca229de0853d28ea5b012d2e51a2c48ae0dcd169957fee402dafc56 -->
+<!-- phil-dev source-sha256=f9596648d6a6aeb3ae1b41afac990c9e440e859b38040b39551627f379f947b2 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -7,9 +7,28 @@ Tous les changements notables de `phil/passwords` sont consignés dans ce fichie
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
 
-## Non publié
+## 0.4.0-alpha - 2026-12-11
 
-La prochaine version est la 0.3.0-alpha.
+### Ajouté
+
+- Les libellés des cinq notes, `score.0` à `score.4` dans le domaine `phil_passwords`, et la façon de montrer la force
+  dans le navigateur avec la recette `password-strength` de Symfony UX 3.9, comme indication et jamais comme barrière :
+  son entropie n'est pas la note de l'estimateur.
+- `bin/import-common-passwords.php` remplace le dictionnaire des mots de passe courants par les 3 000 premières
+  entrées distinctes d'une liste mesurée de SecLists (MIT), dans l'ordre des fuites, avec le commit, la ligne de droit
+  d'auteur et la licence de SecLists ([données](doc/fr/data.md)).
+
+### Modifié
+
+- Le dictionnaire des mots de passe courants est formé des 3 000 premières entrées distinctes de
+  `10k-most-common.txt` dans SecLists, dans l'ordre mesuré dans les fuites, sous la licence MIT de SecLists, copiée
+  dans `data/dictionaries/LICENSE-SecLists` ; il remplace la liste écrite pour la bibliothèque. Chacune est toujours
+  notée `Weak` au plus. `password` est désormais premier, devant `123456`, et les rangs des autres entrées changent :
+  `qwertyuiop`, 2 112e, est noté `Weak` plutôt que `VeryWeak`.
+- L'alias de la branche `main` est `0.4.x-dev`, la version mineure qu'ouvrent ces changements, pour que les paquets
+  qui exigent la 0.4 s'installent à côté de la branche principale.
+
+## 0.3.0-alpha - 2026-12-08
 
 ### Modifié
 
