@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=1cdbb8ba98431cf0be41924f5560cde426e315594ebb002b88eba32bd1ba5bf2 -->
+<!-- phil-dev source-sha256=a97ced8401b30aa103b25a1b5fdf8f2023262ab56211c04167217f054914d9f6 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,20 @@
 Tous les changements notables de `phil/passwords` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.4.2-alpha - 2026-12-26
+
+### Modifié
+
+- Les dépendances de développement nomment `phil/bench`, qui exécute les bancs d'essai.
+
+### Sécurité
+
+- `StrengthEstimator` ne découpe en caractères que le début d'un mot de passe : un champ de quelques mégaoctets, envoyé
+  à un formulaire validé par `MinimumStrength`, épuisait la mémoire du processus.
+- Une donnée de la personne qui contient « İ », qui devient deux caractères en minuscules, ne lève plus
+  `InvalidDictionary` : un nom de 33 de ces lettres empêchait son compte de changer ou de réinitialiser son mot de
+  passe.
 
 ## 0.4.1-alpha - 2026-12-18
 
